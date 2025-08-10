@@ -1,0 +1,34 @@
+<mvc:View controllerName="com.brs.sapui5odatamodelapp.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <List id="list"  items="{/Products}">
+        <headerToolbar>
+            <OverflowToolbar id="oToolbar">
+				<Title id='products' text="Products" level="H2"/>
+				<ToolbarSpacer id='tSpacer'/>
+				<Text
+                    id="text1"
+					text="Unit Price (INR)" />				
+			</OverflowToolbar>
+        </headerToolbar>
+
+        <ObjectListItem id="objListItem" title="{ProductName}"  
+                                        number="{UnitPrice}" 
+                                        type="Navigation"
+                                        press=".onNavigation">
+
+            <attributes>
+                <ObjectAttribute id="oa1" text="{QuantityPerUnit}"></ObjectAttribute>
+            </attributes>    
+            <firstStatus>
+				<ObjectStatus
+                    id="os1"
+					text="{= ${Discontinued} ? 'Discontinued' :''}"/>
+                    
+			</firstStatus>                            
+        </ObjectListItem>
+
+        </List>
+    </Page>
+</mvc:View>
