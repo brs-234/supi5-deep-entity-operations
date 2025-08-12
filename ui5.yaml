@@ -18,6 +18,8 @@ server:
         backend:
           - path: /northwind
             url: https://services.odata.org
+          - path: /V2
+            url: https://services.odata.org/
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

@@ -2,7 +2,7 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
-        <List id="list"  items="{/Products}">
+        <List id="list"  items="{path: '/Products', events: {createActivate: '.onCreateActivateProduct'}}">
         <headerToolbar>
             <OverflowToolbar id="oToolbar">
 				<Title id='products' text="Products" level="H2"/>

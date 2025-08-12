@@ -24,6 +24,14 @@
           "localUri": "localService/mainService/metadata.xml",
           "odataVersion": "2.0"
         }
+      },
+      "PostService": {
+        "uri": "V2/(S(zd0zxogljfuggpxktlo5f42q))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/PostService/metadata.xml"
+        }
       }
     }
   },
@@ -67,6 +75,14 @@
         "dataSource": "mainService",
         "preload": true,
         "settings": {}
+      },
+      "PostModel": {
+        "dataSource": "PostService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": false
+        }
       }
     },
     "resources": {

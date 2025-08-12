@@ -1,7 +1,8 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-    "com/brs/sapui5odatamodelapp/model/models"
-], (UIComponent, models) => {
+    "com/brs/sapui5odatamodelapp/model/models",
+    "sap/ui/model/json/JSONModel"
+], (UIComponent, models, JSONModel) => {
     "use strict";
 
     return UIComponent.extend("com.brs.sapui5odatamodelapp.Component", {
@@ -18,6 +19,14 @@ sap.ui.define([
 
             // set the device model
             this.setModel(models.createDeviceModel(), "device");
+
+            var oUIModel = new JSONModel({
+                editVisible: true,
+                saveVisible: false,
+                submitVisible: false,
+                cancelVisible: false
+            });
+            this.setModel(oUIModel, "ui");
 
             // enable routing
             this.getRouter().initialize();

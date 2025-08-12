@@ -2,17 +2,118 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:l="sap.ui.layout"
+	xmlns:t="sap.ui.table"
     xmlns:f="sap.ui.layout.form">
     <Page id="detailPage" title="{i18n>title}">
-	    <customHeader>
-			<Bar>
-				<contentRight>
-					<Button id="edit" text="Edit" press="handleEditPress" />
-					<Button id="save" text="Save" type="Emphasized" visible="false" press="handleSavePress" />
-					<Button id="cancel" text="Cancel" visible="false" press="handleCancelPress" />
-				</contentRight>
-			</Bar>
-		</customHeader>
-        
+        <customHeader>
+            <Bar id="bar">
+                <contentRight>
+                    <Button id="edit" text="Edit" press="onEdit" visible="{ui>/editVisible}" />
+                    <Button id="save" text="Save" type="Emphasized" press="onSave" visible="{ui>/saveVisible}" />
+					<Button id="submit" text="Submit" type="Emphasized" press="onSubmit" visible="{ui>/submitVisible}" />
+                    <Button id="cancel" text="Cancel" press="onCancel" visible="{ui>/cancelVisible}" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <f:SimpleForm id="productForm" layout="ResponsiveGridLayout" editable="true">
+                <f:content>
+                    <Label id="labelProductID" text="Product ID" />
+                    <Input id="inputProductID" value="{ProductID}" editable="{ui>/saveVisible}">
+                        <layoutData>
+                            <l:GridData id="grid1" span="XL6 L6 M6 S12" />
+                        </layoutData>
+                    </Input>
+                    
+                    <Label id="labelProductName" text="Product Name" />
+                    <Input id="inputProductName" value="{ProductName}" editable="{ui>/saveVisible}">
+                        <layoutData>
+                            <l:GridData id="grid2" span="XL6 L6 M6 S12" />
+                        </layoutData>
+                    </Input>
+                    
+                    <Label id="labelCategory" text="QuantityPerUnit" />
+                    <Input id="inputUnit" value="{QuantityPerUnit}" editable="{ui>/saveVisible}">
+                        <layoutData>
+                            <l:GridData id="grid3" span="XL6 L6 M6 S12" />
+                        </layoutData>
+                    </Input>
+                    
+                    <Label id="labelPrice" text="Price" />
+                    <Input id="inputPrice" value="{UnitPrice}" editable="{ui>/saveVisible}">
+                        <layoutData>
+                            <l:GridData id="grid4" span="XL6 L6 M6 S12" />
+                        </layoutData>
+                    </Input>
+                </f:content>
+            </f:SimpleForm>
+			<f:SimpleForm id="productForm1" layout="ResponsiveGridLayout" editable="true">
+					<f:content>
+						<Label id="labelProductID1" text="Product ID" />
+						<Input id="inputProductID1" value="{PostModel>ID}" editable="{ui>/saveVisible}">
+							<layoutData>
+								<l:GridData id="grid11" span="XL6 L6 M6 S12" />
+							</layoutData>
+						</Input>
+						
+						<Label id="labelProductName1" text="Product Name" />
+						<Input id="inputProductName1" value="{PostModel>Name}" editable="{ui>/saveVisible}">
+							<layoutData>
+								<l:GridData id="grid12" span="XL6 L6 M6 S12" />
+							</layoutData>
+						</Input>
+						
+						<Label id="labelCategory1" text="Description" />
+						<Input id="inputUnit1" value="{PostModel>Description}" editable="{ui>/saveVisible}">
+							<layoutData>
+								<l:GridData id="grid13" span="XL6 L6 M6 S12" />
+							</layoutData>
+						</Input>
+						
+						<Label id="labelPrice1" text="Price" />
+						<Input id="inputPrice1" value="{PostModel>Price}" editable="{ui>/saveVisible}">
+							<layoutData>
+								<l:GridData id="grid14" span="XL6 L6 M6 S12" />
+							</layoutData>
+						</Input>
+					</f:content>
+				</f:SimpleForm>
+
+				<t:Table id="table" rows="{PostModel>/Products}" visible="true" rowMode="5" selectionMode="None" enableSelectAll="false" class="sapUiResponsiveMargin">
+						<t:columns>
+							<t:Column id="col1" width="20%">
+								<Label id="lProductID" text="Product ID" />
+								<t:template>
+									<Text id="tProductID" text="{PostModel>ID}" />
+								</t:template>	
+							</t:Column>
+							<t:Column id="col2" width="30%">
+								<Label id="lName" text="Product Name" />
+								<t:template>
+									<Text id="tName" text="{PostModel>Name}" />
+								</t:template>	
+							</t:Column>
+							<t:Column id="col3" width="30%">
+								<Label id="lDescription" text="Description" />
+								<t:template>
+									<Text id="tDescription" text="{PostModel>Description}" />
+								</t:template>
+							</t:Column>
+							<t:Column id="col4" width="20%">
+								<Label id="lPrice" text="Price" />
+								<t:template>
+									<Text id="tPrice" text="{PostModel>Price}" />
+								</t:template>
+							</t:Column>
+							<t:Column id="col5">
+								<Label id="lDelete" text="Delete" />
+								<t:template>
+									<Button id="deleteButton" type="Transparent" icon="sap-icon://delete" press=".onDelete" />
+								</t:template>
+							</t:Column>								
+						</t:columns>
+						
+				</t:Table>
+        </content>
     </Page>
-</mvc:View>    
+</mvc:View>
