@@ -78,8 +78,8 @@
 						</Input>
 					</f:content>
 				</f:SimpleForm>
-
-				<t:Table id="table" rows="{PostModel>/Products}" visible="true" rowMode="5" selectionMode="None" enableSelectAll="false" class="sapUiResponsiveMargin">
+				<Panel id="panel">
+				<t:Table id="table" rows="{ path: 'PostModel>/Products'}" visible="true" rowMode="5" selectionMode="None" enableSelectAll="false" class="sapUiResponsiveMargin">
 						<t:columns>
 							<t:Column id="col1" width="20%">
 								<Label id="lProductID" text="Product ID" />
@@ -114,6 +114,7 @@
 						</t:columns>
 						
 				</t:Table>
+				</Panel>
         </content>
     </Page>
 </mvc:View>
